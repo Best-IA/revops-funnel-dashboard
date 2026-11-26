@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevOps Funnel &amp; Pipeline Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="eyebrow">Revenue Operations &amp; GTM Analytics</span>
+        <h1>Sales Funnel &amp; CAC Performance</h1>
+      </div>
+      <div class="controls">
+        <label for="channelFilter">Channel:</label>
+        <select id="channelFilter">
+          <option value="all">All Channels</option>
+          <option value="Organic Search &amp; SEO">Organic Search &amp; SEO</option>
+          <option value="Paid Search &amp; Social">Paid Search &amp; Social</option>
+          <option value="Outbound &amp; Referrals">Outbound &amp; Referrals</option>
+        </select>
+        <button type="button" id="exportCsvBtn" class="btn-primary">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Funnel Stage Conversion</h2>
+        <span class="muted">Stage-to-stage drop-off &amp; pass-through rates</span>
+      </div>
+      <div id="funnelBars" class="funnel-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Channel Breakdown</h2>
+        <span class="muted">Spend, qualified pipeline, CAC, and closed revenue</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Leads</th>
+              <th>MQLs</th>
+              <th>SQLs</th>
+              <th>Closed Won</th>
+              <th>Spend</th>
+              <th>CAC</th>
+              <th>Pipeline / Rev</th>
+            </tr>
+          </thead>
+          <tbody id="channelTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
